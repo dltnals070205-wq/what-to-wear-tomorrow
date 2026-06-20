@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내일 뭐 입지?</title>
+  <style>
+    :root {
+      --ink: #1c1f24;
+      --muted: #68707d;
+      --line: #e7e2da;
+      --paper: #faf8f4;
+      --panel: #ffffff;
+      --coral: #e85d4f;
+      --teal: #0f8b8d;
+      --mustard: #d29b20;
+      --navy: #26364f;
+      --mint: #e2f3ef;
+      --rose: #fff0ed;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(250,248,244,0.96), rgba(250,248,244,1)),
+        radial-gradient(circle at 18% 0%, rgba(232,93,79,0.10), transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(15,139,141,0.12), transparent 28%);
+      min-height: 100vh;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 52px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy {
+      padding: 30px 0 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 4vw, 4.8rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin-top: 18px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.7;
+    }
+
+    .lookbook {
+      min-height: 280px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(28,31,36,0.88), rgba(38,54,79,0.60)),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .lookbook::after {
+      content: "AI FITTING ROOM";
+      position: absolute;
+      left: 20px;
+      bottom: 18px;
+      color: rgba(255,255,255,0.92);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.05fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-title span {
+      width: 9px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, var(--coral), var(--mustard));
+      display: inline-block;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.74);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    label,
+    legend {
+      color: var(--ink);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 18px;
+    }
+
+    .radio-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .radio-card {
+      border: 1px solid #cfc6ba;
+      border-radius: 8px;
+      background: #fff;
+      padding: 11px 12px;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radio-card input {
+      accent-color: var(--teal);
+    }
+
+    .radio-card:has(input:checked) {
+      border-color: var(--teal);
+      background: #e8f7f3;
+      box-shadow: 0 0 0 1px rgba(15,139,141,0.22);
+    }
+
+    .spec-grid,
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    input[type="number"],
+    textarea {
+      width: 100%;
+      border: 1px solid #bdb4a8;
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      padding: 11px 12px;
+      font: inherit;
+      font-weight: 650;
+      outline: none;
+    }
+
+    input[type="number"]:focus,
+    textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15,139,141,0.14);
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    textarea::placeholder {
+      color: #7a8390;
+    }
+
+    button {
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      min-height: 42px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .primary {
+      width: 100%;
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      margin-top: 12px;
+    }
+
+    .primary:hover {
+      color: #fff;
+      filter: brightness(0.96);
+    }
+
+    .range-wrap {
+      margin-top: 10px;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+    }
+
+    .caption {
+      color: #3d4654;
+      font-weight: 700;
+      margin-top: 7px;
+      font-size: 0.92rem;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 20px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.82);
+      border-radius: 8px;
+      padding: 13px 14px;
+    }
+
+    .metric b {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric strong {
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .json-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #111827;
+      color: #e5e7eb;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .outfit-summary {
+      border: 1px solid #d9d0c4;
+      background: #fff;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 8px 0 14px;
+    }
+
+    .outfit-summary h3 {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: 1.12rem;
+      line-height: 1.42;
+    }
+
+    .outfit-summary p {
+      margin: 0 0 12px;
+      color: #3d4654;
+      line-height: 1.62;
+      font-weight: 650;
+    }
+
+    .outfit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .outfit-line {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      padding: 10px 12px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .outfit-line b {
+      color: var(--teal);
+      margin-right: 6px;
+    }
+
+    .notice {
+      border: 1px solid #f2d7a3;
+      background: #fff8e8;
+      color: #6d4a08;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    details {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 12px 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    details p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      main {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .radio-row,
+      .spec-grid,
+      .preset-grid,
+      .metric-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Personal AI Stylist</div>
+        <h1>내일 뭐 입지?</h1>
+        <p>
+          신체 정보, 예산, 말하듯 적은 스타일 요청을 바탕으로 AI가 의미 태그를 분석하고
+          바로 쇼핑/DB 필터에 넣을 수 있는 JSON 쿼리와 코디 세트를 제안합니다.
+        </p>
+      </div>
+      <div class="lookbook" aria-label="Fashion lookbook"></div>
+    </section>
+
+    <section class="workspace">
+      <div>
+        <div class="panel">
+          <div class="section-title"><span></span>프로필 입력</div>
+          <fieldset>
+            <legend>성별</legend>
+            <div class="radio-row">
+              <label class="radio-card"><input type="radio" name="gender" value="남성" checked> 남성</label>
+              <label class="radio-card"><input type="radio" name="gender" value="여성"> 여성</label>
+              <label class="radio-card"><input type="radio" name="gender" value="성별 무관"> 성별 무관</label>
+            </div>
+          </fieldset>
+
+          <div class="spec-grid">
+            <label>키(cm)
+              <input id="height" type="number" min="100" max="250" value="172">
+            </label>
+            <label>몸무게(kg)
+              <input id="weight" type="number" min="30" max="200" value="65">
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title"><span></span>예산 설정</div>
+          <div class="preset-grid">
+            <button id="valuePreset" type="button">가성비 위주(5만 원 이하)</button>
+            <button id="unlimitedPreset" type="button">예산 상관없음</button>
+          </div>
+
+          <div class="range-wrap">
+            <label>구매 예산 범위</label>
+            <div class="range-row">
+              <input id="minBudget" type="range" min="0" max="1000000" step="10000" value="20000">
+              <input id="maxBudget" type="range" min="0" max="1000000" step="10000" value="150000">
+            </div>
+            <div id="budgetCaption" class="caption"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title"><span></span>원하는 분위기</div>
+          <textarea
+            id="prompt"
+            maxlength="200"
+            placeholder="예시: 제주도 바닷가에서 꾸안꾸 느낌으로 입을 린넨 셔츠 코디 추천해줘"
+          ></textarea>
+          <div id="charCount" class="caption">0 / 200자</div>
+          <button class="primary" id="generate" type="button">AI 코디 생성</button>
+          <div id="inputNotice"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title"><span></span>AI 분석 결과</div>
+        <div id="metrics" class="metric-strip"></div>
+        <div id="tags" class="tag-row"></div>
+
+        <div class="section-title"><span></span>DB 검색 JSON</div>
+        <pre id="jsonBox" class="json-box"></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><span></span>추천 코디 세트</div>
+      <div id="outfit"></div>
+      <details>
+        <summary>Mock AI 로직 설명</summary>
+        <p>
+          키워드 룰 기반으로 TPO, Mood, Color, Category, Season을 추출한 뒤
+          성별/신체/예산과 결합해 DB 필터용 JSON을 만들고, 총액이 예산 안에 들어오는 조합 중 점수가 가장 높은 착장을 고릅니다.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const examplePrompt = "제주도 바닷가에서 꾸안꾸 느낌으로 입을 린넨 셔츠 코디 추천해줘";
+
+    const moodRules = {
+      "캐주얼": ["꾸안꾸", "편하게", "데일리", "자연스럽", "캠퍼스", "산책"],
+      "스트릿": ["힙", "스트릿", "오버핏", "개성", "트렌디"],
+      "미니멀": ["미니멀", "깔끔", "단정", "심플", "차분"],
+      "포멀": ["면접", "발표", "하객", "격식", "비즈니스", "출근"],
+      "로맨틱": ["데이트", "소개팅", "로맨틱", "러블리", "여리", "부드럽"],
+      "리조트": ["제주", "바닷가", "여행", "휴양", "바캉스", "해변"]
+    };
+
+    const moodPriority = ["포멀", "리조트", "스트릿", "로맨틱", "캐주얼", "미니멀"];
+
+    const tpoRules = {
+      "공식 석상": ["면접", "발표", "컨퍼런스", "비즈니스", "미팅"],
+      "데이트": ["데이트", "소개팅", "기념일"],
+      "휴양지": ["제주", "바닷가", "여행", "휴양", "해변", "바캉스"],
+      "출근/등교": ["출근", "등교", "캠퍼스", "강의", "오피스"],
+      "야외 활동": ["피크닉", "산책", "축제", "나들이", "한강"]
+    };
+
+    const colorRules = {
+      Black: ["블랙", "검정", "올블랙", "black"],
+      White: ["화이트", "흰", "아이보리", "white"],
+      Blue: ["블루", "파랑", "데님", "청"],
+      Beige: ["베이지", "크림", "카키"],
+      Gray: ["그레이", "회색"],
+      Navy: ["네이비", "남색"],
+      Red: ["레드", "빨강", "버건디"],
+      Green: ["그린", "초록"]
+    };
+
+    const categoryRules = {
+      "린넨셔츠": ["린넨", "셔츠", "남방"],
+      "티셔츠": ["티셔츠", "티", "반팔", "그래픽"],
+      "블라우스": ["블라우스", "새틴"],
+      "맨투맨": ["맨투맨", "스웨트", "후드"],
+      "니트": ["니트", "가디건"],
+      "블레이저": ["자켓", "재킷", "블레이저", "아우터"],
+      "와이드슬랙스": ["슬랙스", "와이드", "바지"],
+      "치노팬츠": ["치노", "면바지"],
+      "데님팬츠": ["청바지", "데님"],
+      "스커트": ["스커트", "치마"],
+      "원피스": ["원피스", "드레스"],
+      "스니커즈": ["스니커즈", "운동화"],
+      "샌들": ["샌들", "슬리퍼"],
+      "부츠": ["부츠", "워커"],
+      "로퍼": ["로퍼", "구두"],
+      "악세사리": ["악세사리", "액세서리", "모자", "가방", "벨트", "시계", "선글라스", "목걸이"]
+    };
+
+    const seasonRules = {
+      "봄/가을": ["봄", "가을", "간절기", "선선"],
+      "여름": ["여름", "덥", "시원", "바닷가", "휴양", "린넨"],
+      "겨울": ["겨울", "춥", "코트", "패딩", "따뜻"]
+    };
+
+    const catalog = [
+      item("상의", "오픈칼라 린넨 셔츠", "린넨셔츠", ["캐주얼", "리조트", "미니멀"], ["휴양지", "데이트", "야외 활동"], ["White", "Beige", "Blue"], 49000),
+      item("상의", "크리스프 코튼 셔츠", "린넨셔츠", ["포멀", "미니멀"], ["공식 석상", "출근/등교"], ["White", "Blue"], 69000),
+      item("상의", "소프트 루즈핏 니트", "니트", ["로맨틱", "캐주얼", "미니멀"], ["데이트", "출근/등교"], ["Beige", "Gray", "White"], 58000),
+      item("상의", "그래픽 오버핏 티셔츠", "티셔츠", ["스트릿", "캐주얼"], ["야외 활동", "데이트", "출근/등교"], ["Black", "White", "Blue"], 42000),
+      item("상의", "새틴 드레이프 블라우스", "블라우스", ["로맨틱", "미니멀", "포멀"], ["데이트", "공식 석상", "출근/등교"], ["White", "Beige", "Navy"], 72000),
+      item("상의", "헤비 코튼 맨투맨", "맨투맨", ["캐주얼", "스트릿"], ["야외 활동", "출근/등교"], ["Gray", "Navy", "Green"], 59000),
+      item("상의", "베이직 코튼 티셔츠", "티셔츠", ["캐주얼", "미니멀", "스트릿"], ["야외 활동", "출근/등교", "데이트", "휴양지"], ["White", "Black", "Gray"], 9900),
+      item("하의", "모던 와이드 슬랙스", "와이드슬랙스", ["미니멀", "포멀", "캐주얼"], ["공식 석상", "출근/등교", "데이트"], ["Black", "Gray", "Navy"], 79000),
+      item("하의", "워시드 스트레이트 데님", "데님팬츠", ["캐주얼", "스트릿", "로맨틱"], ["데이트", "야외 활동", "출근/등교"], ["Blue", "Black"], 62000),
+      item("하의", "릴랙스 치노 팬츠", "치노팬츠", ["캐주얼", "리조트", "미니멀"], ["휴양지", "야외 활동", "출근/등교"], ["Beige", "Green", "Navy"], 56000),
+      item("하의", "A라인 미디 스커트", "스커트", ["로맨틱", "미니멀", "포멀"], ["데이트", "공식 석상", "출근/등교"], ["Black", "Beige", "Navy"], 68000),
+      item("하의", "이지 밴딩 팬츠", "치노팬츠", ["캐주얼", "미니멀", "리조트"], ["휴양지", "야외 활동", "출근/등교"], ["Black", "Beige", "Gray"], 19900),
+      item("아우터", "테일러드 싱글 블레이저", "블레이저", ["포멀", "미니멀", "로맨틱"], ["공식 석상", "데이트", "출근/등교"], ["Black", "Navy", "Gray"], 129000),
+      item("아우터", "라이트 코튼 자켓", "블레이저", ["캐주얼", "리조트", "스트릿"], ["휴양지", "야외 활동", "데이트"], ["Beige", "Green", "White"], 89000),
+      item("아우터", "라이트 니트 가디건", "니트", ["캐주얼", "미니멀", "로맨틱"], ["데이트", "출근/등교", "야외 활동"], ["Gray", "Beige", "White"], 29000),
+      item("신발", "클린 레더 스니커즈", "스니커즈", ["캐주얼", "스트릿", "미니멀", "리조트"], ["데이트", "야외 활동", "휴양지", "출근/등교"], ["White", "Black"], 83000),
+      item("신발", "페니 로퍼", "로퍼", ["포멀", "미니멀", "로맨틱"], ["공식 석상", "데이트", "출근/등교"], ["Black", "Brown"], 118000),
+      item("신발", "레더 스트랩 샌들", "샌들", ["리조트", "캐주얼", "로맨틱"], ["휴양지", "데이트", "야외 활동"], ["Brown", "Black", "Beige"], 65000),
+      item("신발", "첼시 앵클 부츠", "부츠", ["스트릿", "미니멀", "로맨틱"], ["데이트", "야외 활동", "출근/등교"], ["Black", "Brown"], 132000),
+      item("신발", "라이트 캔버스 스니커즈", "스니커즈", ["캐주얼", "미니멀", "스트릿", "리조트"], ["야외 활동", "데이트", "휴양지", "출근/등교"], ["White", "Black", "Beige"], 14900),
+      item("악세사리", "슬림 레더 벨트", "악세사리", ["포멀", "미니멀"], ["공식 석상", "출근/등교"], ["Black", "Brown"], 39000),
+      item("악세사리", "메탈 라운드 워치", "악세사리", ["포멀", "미니멀", "로맨틱"], ["공식 석상", "데이트", "출근/등교"], ["Silver", "Black", "White"], 99000),
+      item("악세사리", "캔버스 크로스백", "악세사리", ["캐주얼", "스트릿", "리조트"], ["휴양지", "야외 활동", "데이트", "출근/등교"], ["Beige", "Black", "Green"], 54000),
+      item("악세사리", "틴트 선글라스", "악세사리", ["리조트", "스트릿", "캐주얼"], ["휴양지", "야외 활동"], ["Black", "Brown"], 45000),
+      item("악세사리", "니트 숄더 머플러", "악세사리", ["로맨틱", "캐주얼", "미니멀"], ["데이트", "출근/등교", "야외 활동"], ["Beige", "Gray", "White"], 32000),
+      item("악세사리", "미니 캔버스 토트", "악세사리", ["캐주얼", "미니멀", "리조트"], ["휴양지", "야외 활동", "출근/등교", "데이트"], ["White", "Beige", "Black"], 4900)
+    ];
+
+    function item(slot, name, category, moods, tpos, colors, price) {
+      return { slot, name, category, moods, tpos, colors, price };
+    }
+
+    function money(value) {
+      if (value >= 1000000) return "상한 없음";
+      return `${value.toLocaleString("ko-KR")}원`;
+    }
+
+    function findMatches(text, rules) {
+      const normalized = text.toLowerCase();
+      return Object.entries(rules)
+        .filter(([, keywords]) => keywords.some((keyword) => normalized.includes(keyword.toLowerCase())))
+        .map(([label]) => label);
+    }
+
+    function pickPrimary(labels, priority) {
+      return priority.find((label) => labels.includes(label)) || labels[0];
+    }
+
+    function inferCategories(mood, tpo) {
+      if (tpo === "공식 석상" || mood === "포멀") return ["린넨셔츠", "블레이저", "와이드슬랙스", "로퍼", "악세사리"];
+      if (tpo === "휴양지" || mood === "리조트") return ["린넨셔츠", "치노팬츠", "샌들", "악세사리"];
+      if (mood === "스트릿") return ["티셔츠", "데님팬츠", "부츠", "스니커즈", "악세사리"];
+      if (mood === "로맨틱") return ["블라우스", "니트", "스커트", "로퍼", "악세사리"];
+      return ["맨투맨", "린넨셔츠", "치노팬츠", "스니커즈", "악세사리"];
+    }
+
+    function unique(items) {
+      return [...new Set(items)];
+    }
+
+    function analyzeStyle(text) {
+      const cleaned = text.trim().replace(/\s+/g, " ");
+      const tpos = findMatches(cleaned, tpoRules);
+      const moods = findMatches(cleaned, moodRules);
+      let colors = findMatches(cleaned, colorRules);
+      const explicitCategories = findMatches(cleaned, categoryRules);
+      const seasons = findMatches(cleaned, seasonRules);
+
+      if (cleaned.includes("올블랙") && !colors.includes("Black")) colors.push("Black");
+
+      const tpo = tpos[0] || "일상";
+      const mood = moods.length ? pickPrimary(moods, moodPriority) : "미니멀";
+      if (!colors.length) colors = ["White", "Black"];
+      const categories = unique([...explicitCategories, ...inferCategories(mood, tpo)]);
+      const keywords = unique(cleaned.match(/[가-힣A-Za-z0-9]+/g) || []).slice(0, 12);
+
+      return {
+        tpo,
+        mood,
+        colors,
+        categories,
+        keywords,
+        season: seasons[0] || "봄/가을"
+      };
+    }
+
+    function buildQuery(gender, height, weight, budget, analysis) {
+      let fitHint = "regular";
+      if (height >= 180) fitHint = "long-friendly";
+      if (weight >= 85) fitHint = "relaxed";
+      if (weight <= 50) fitHint = "slim-friendly";
+
+      return {
+        gender,
+        height_cm: height,
+        weight_kg: weight,
+        fit_hint: fitHint,
+        tpo: analysis.tpo,
+        mood: analysis.mood,
+        colors: analysis.colors,
+        categories: analysis.categories,
+        season: analysis.season,
+        min_price: budget[0],
+        max_price: budget[1],
+        keywords: analysis.keywords
+      };
+    }
+
+    function scoreItem(product, query) {
+      let score = 0;
+      const categoryRank = query.categories.indexOf(product.category);
+      if (categoryRank >= 0) score += 40 + Math.max(0, 14 - categoryRank * 3);
+      if (product.moods.includes(query.mood)) score += 26;
+      if (product.tpos.includes(query.tpo)) score += 22;
+      if (query.colors.some((color) => product.colors.includes(color))) score += 14;
+      score += product.price <= query.max_price ? 8 : -80;
+      return score;
+    }
+
+    function rankedCandidates(slot, query, limit = 5) {
+      return catalog
+        .filter((product) => product.slot === slot)
+        .sort((a, b) => scoreItem(b, query) - scoreItem(a, query))
+        .slice(0, limit);
+    }
+
+    function combinations(groups) {
+      return groups.reduce(
+        (acc, group) => acc.flatMap((combo) => group.map((item) => [...combo, item])),
+        [[]]
+      );
+    }
+
+    function outfitScore(outfit, query) {
+      const total = outfit.reduce((sum, product) => sum + product.price, 0);
+      let score = outfit.reduce((sum, product) => sum + scoreItem(product, query), 0);
+      if (total > query.max_price) score -= Math.floor((total - query.max_price) / 100);
+      else if (total < query.min_price) score -= Math.floor((query.min_price - total) / 1000);
+      else {
+        score += 45;
+        score += Math.max(0, 20 - Math.floor((query.max_price - total) / 50000));
+      }
+      if (outfit.some((product) => product.slot === "악세사리")) score += 12;
+      if (outfit.some((product) => product.slot === "아우터")) score += 8;
+      return score;
+    }
+
+    function recommendOutfit(query) {
+      const requiredSlots = ["상의", "하의", "신발"];
+      const optionalSlotSets = [["아우터", "악세사리"], ["악세사리"], ["아우터"], []];
+      let bestCombo = null;
+      let bestScore = -Infinity;
+
+      for (const requireMinimum of [true, false]) {
+        bestCombo = null;
+        bestScore = -Infinity;
+        for (const optionalSlots of optionalSlotSets) {
+          const slots = [...requiredSlots, ...optionalSlots];
+          const groups = slots.map((slot) => rankedCandidates(slot, query));
+          for (const combo of combinations(groups)) {
+            const total = combo.reduce((sum, product) => sum + product.price, 0);
+            if (total > query.max_price) continue;
+            if (requireMinimum && total < query.min_price) continue;
+            const currentScore = outfitScore(combo, query);
+            if (currentScore > bestScore) {
+              bestCombo = combo.map((product) => ({ ...product }));
+              bestScore = currentScore;
+            }
+          }
+          if (bestCombo) break;
+        }
+        if (bestCombo) break;
+      }
+
+      if (!bestCombo) {
+        const affordable = catalog.filter((product) => product.price <= query.max_price);
+        bestCombo = affordable.length
+          ? [{ ...affordable.sort((a, b) => scoreItem(b, query) - scoreItem(a, query))[0] }]
+          : [{ ...catalog.sort((a, b) => a.price - b.price)[0] }];
+      }
+
+      const slotOrder = { "상의": 0, "하의": 1, "아우터": 2, "신발": 3, "악세사리": 4 };
+      return bestCombo
+        .sort((a, b) => slotOrder[a.slot] - slotOrder[b.slot])
+        .map((product) => ({ ...product, score: Math.max(scoreItem(product, query), 0) }));
+    }
+
+    function getState() {
+      let minBudget = Number(document.querySelector("#minBudget").value);
+      let maxBudget = Number(document.querySelector("#maxBudget").value);
+      if (minBudget > maxBudget) [minBudget, maxBudget] = [maxBudget, minBudget];
+      const height = clamp(Number(document.querySelector("#height").value), 100, 250);
+      const weight = clamp(Number(document.querySelector("#weight").value), 30, 200);
+      return {
+        gender: document.querySelector("input[name='gender']:checked").value,
+        height,
+        weight,
+        budget: [minBudget, maxBudget],
+        prompt: document.querySelector("#prompt").value
+      };
+    }
+
+    function clamp(value, min, max) {
+      if (Number.isNaN(value)) return min;
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function render() {
+      const state = getState();
+      const trimmedPrompt = state.prompt.trim();
+      const validPrompt = trimmedPrompt.length >= 5 && trimmedPrompt.length <= 200;
+      const analysis = analyzeStyle(validPrompt ? trimmedPrompt : examplePrompt);
+      const query = buildQuery(state.gender, state.height, state.weight, state.budget, analysis);
+      const outfit = recommendOutfit(query);
+      const total = outfit.reduce((sum, product) => sum + product.price, 0);
+
+      document.querySelector("#charCount").textContent = `${state.prompt.length} / 200자`;
+      document.querySelector("#budgetCaption").textContent = `선택 예산: ${money(state.budget[0])} ~ ${money(state.budget[1])}`;
+      document.querySelector("#inputNotice").innerHTML =
+        trimmedPrompt && !validPrompt
+          ? `<div class="notice">자연어 요청은 최소 5자, 최대 200자로 입력해 주세요.</div>`
+          : "";
+
+      document.querySelector("#metrics").innerHTML = [
+        ["TPO", analysis.tpo],
+        ["Mood", analysis.mood],
+        ["Season", analysis.season],
+        ["Budget", `${money(state.budget[0])} ~ ${money(state.budget[1])}`]
+      ].map(([label, value]) => `<div class="metric"><b>${label}</b><strong>${value}</strong></div>`).join("");
+
+      document.querySelector("#tags").innerHTML = [
+        ...analysis.colors.map((color) => `색상: ${color}`),
+        ...analysis.categories.map((category) => `아이템: ${category}`)
+      ].map((label) => `<span class="tag">${label}</span>`).join("");
+
+      document.querySelector("#jsonBox").textContent = JSON.stringify(query, null, 2);
+      document.querySelector("#outfit").innerHTML = renderOutfitSummary(outfit, query, total);
+    }
+
+    function renderOutfitSummary(outfit, query, total) {
+      const bySlot = Object.fromEntries(outfit.map((product) => [product.slot, product]));
+      const top = bySlot["상의"]?.name || "";
+      const bottom = bySlot["하의"]?.name || "";
+      const shoes = bySlot["신발"]?.name || "";
+      const optionalNotes = [];
+      if (bySlot["아우터"]) optionalNotes.push(`${bySlot["아우터"].name}로 레이어를 더했습니다`);
+      if (bySlot["악세사리"]) optionalNotes.push(`${bySlot["악세사리"].name}로 마무리했습니다`);
+      if (!optionalNotes.length) optionalNotes.push("예산을 맞추기 위해 핵심 착장 위주로 구성했습니다");
+
+      const list = outfit.map((product) =>
+        `<div class="outfit-line"><b>${product.slot}</b>${product.name} · ${money(product.price)}</div>`
+      ).join("");
+
+      const budgetNote = total <= query.max_price ? "예산 안에 맞췄습니다." : "예산을 초과합니다.";
+
+      return `
+        <div class="outfit-summary">
+          <h3>${query.tpo}에 맞춘 ${query.mood} 코디: ${top} + ${bottom} + ${shoes}</h3>
+          <p>
+            ${optionalNotes.join(", ")}.
+            예상 총액은 <strong>${money(total)}</strong>이고,
+            선택 예산 상한 <strong>${money(query.max_price)}</strong> 기준으로 ${budgetNote}
+          </p>
+          <div class="outfit-list">${list}</div>
+        </div>
+      `;
+    }
+
+    document.querySelector("#valuePreset").addEventListener("click", () => {
+      document.querySelector("#minBudget").value = 0;
+      document.querySelector("#maxBudget").value = 50000;
+      render();
+    });
+
+    document.querySelector("#unlimitedPreset").addEventListener("click", () => {
+      document.querySelector("#minBudget").value = 0;
+      document.querySelector("#maxBudget").value = 1000000;
+      render();
+    });
+
+    document.querySelectorAll("input, textarea").forEach((element) => {
+      element.addEventListener("input", render);
+      element.addEventListener("change", render);
+    });
+
+    document.querySelector("#generate").addEventListener("click", render);
+
+    render();
+  </script>
+</body>
+</html>
